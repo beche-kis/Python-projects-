@@ -93,6 +93,12 @@ result = search_expenses(expenses,"FARE" )
 print("Expenses found\n " , result)
 
 def view_expense(expenses):
+    if not expenses:
+        print("No expenses recorded .")
+        return 
+
+    print("\n ------ EXPENSE RECORDS -----")
+    
     for expense in expenses:
         print(
             f" Expense ID : {expense['id']} |"
