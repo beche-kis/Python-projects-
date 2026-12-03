@@ -35,3 +35,8 @@ Expenses found
  Expense ID : 4 |Amount : 300 | Category : Food |Description : Dinner
  Expense ID : 5 |Amount : 150 | Category : Transport |Description : Taxi Fare
 ```
+
+### Files
+expense.py - basic expense file 
+expense2.py - User can add , delete, update files in menus 
+expnsejson.py --- Creates expense.json file used to store data 
