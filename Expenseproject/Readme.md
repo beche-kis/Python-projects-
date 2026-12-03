@@ -14,9 +14,11 @@ Expense
 - Description
 
 ```bash 
+
 python expense.py 
+
 ```
-#   OUTPUT
+# OUTPUT
 ```console
 
 Expenses  [{'id': 1, 'amount': 500, 'description': 'Lunch', 'category': 'Food'}, {'id': 2, 'amount': 200, 'description': 'Bus fare', 'category': 'Transport'}, {'id': 3, 'amount': 1000, 'description': 'Groceries', 'category': 'Shopping'}, {'id': 4, 'amount': 300, 'description': 'Dinner', 'category': 'Food'}, {'id': 5, 'amount': 150, 'description': 'Taxi Fare', 'category': 'Transport'}]
