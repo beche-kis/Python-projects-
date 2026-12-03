@@ -2,31 +2,49 @@
 #  add_expense, view_expenses, calculate_total(), calculate_category_total(),
 #  count_expenses() , get_expenses_by_category(),
 # delete_expense() , serch,expense()
+# file handling 
 
-expenses =[]
+import json 
+
+# helper functions 
+def load_expenses():
+    try:   
+        with open("expense.json","r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
+    except json.JSONDecodeError:
+        print( "Invalid json format fund in the file ")
+        return []
+    
+# saving expenses to a file 
+def save_expenses(expenses):
+    with open("expense.json", "w") as file:
+        json.dump(expenses, file, indent = 4)
+
+
+expenses =  load_expenses()
 
 def add_expense(expenses, amount, category, description):
+    
 
     if amount <= 0:
         raise ValueError("Amount cannot be less tahn zero")
+        
+   
     expense  = {
-        "id" : len(expenses) + 1,
+        "id" : max(expense['id'] for expense in expenses ) + 1 if expenses else 1,
         "amount" : amount,
         "description" : description,
         "category" : category
     }
     expenses.append(expense)
-
+    save_expenses(expenses)
     return expenses 
 
 
-add_expense(expenses, 500, "Food", "Lunch")
-add_expense(expenses, 200, "Transport", "Bus fare")
-add_expense(expenses, 1000, "Shopping", "Groceries")
-add_expense(expenses, 300, "Food", "Dinner")
-add_expense(expenses, 150, "Transport", "Taxi Fare")
 
-print("Expenses ", expenses)
+
 
 def calculate_total(expenses):
     total = 0
@@ -75,11 +93,10 @@ def delete_expense(expenses, expense_id):
         if expense_id == expense['id']:
             expenses.remove(expense)
             return 'Expense deleted successfully '
+        
     return  "Expense not found ", expenses
 
-result = delete_expense(expenses , 1)
-print(result  )
-print(expenses)
+
 
 
 def search_expenses(expenses, keyword):
@@ -98,7 +115,7 @@ def view_expense(expenses):
         return 
 
     print("\n ------ EXPENSE RECORDS -----")
-    
+
     for expense in expenses:
         print(
             f" Expense ID : {expense['id']} |"
@@ -108,3 +125,16 @@ def view_expense(expenses):
         )
 
 view_expense(expenses)
+
+add_expense(expenses, 500, "Food", "Lunch")
+# add_expense(expenses, 200, "Transport", "Bus fare")
+# add_expense(expenses, 1000, "Shopping", "Groceries")
+# add_expense(expenses, 300, "Food", "Dinner")
+
+# result = delete_expense(expenses , 1)
+save_expenses(expenses)
+print(result  )
+print(expenses)
+# Saving expenses to files for retrieveal / updated  or deletion 
+
+
