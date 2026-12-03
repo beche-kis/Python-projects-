@@ -1,1 +1,26 @@
-[]
+[
+    {
+        "id": 1,
+        "amount": 300.0,
+        "description": "nilad",
+        "category": "jalid"
+    },
+    {
+        "id": 2,
+        "amount": 250.0,
+        "description": "han",
+        "category": "mina"
+    },
+    {
+        "id": 3,
+        "amount": 450,
+        "description": "Dinner",
+        "category": "Food"
+    },
+    {
+        "id": 4,
+        "amount": 250.0,
+        "description": "kins",
+        "category": "iej"
+    }
+]

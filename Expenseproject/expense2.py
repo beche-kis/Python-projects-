@@ -1,6 +1,6 @@
 # =========EXPENSE TRACKER USING MENU ==========
 
-from expense3 import add_expense, view_expense, count_expenses, calculate_category_total,get_expense_by_category, search_expenses, calculate_total, delete_expense,load_expenses, save_expenses
+from expense3 import add_expense, view_expense, count_expenses, calculate_category_total,get_expense_by_category, search_expenses, calculate_total, delete_expense,load_expenses, save_expenses, update_expense
 def display_menu():
     print(f"============EXPENSE TRACKER===========")
     print("1. Add expense")
@@ -10,21 +10,56 @@ def display_menu():
     print("5. Calculate total expenditure..")
     print("6. Calculate total expenditure by category..")
     print("7. Exit")
+    print("8 . Update an expense")
 
 
 while True:
     display_menu()
     expenses = load_expenses()
-
-    choice = int(input("Enter your choice: "))
+    try :
+        choice = int(input("Enter your choice: "))
+    except ValueError:
+        print("invalid value choice .Please enter a number between 1 and 7")
 
     
     if choice == 1:
         print("Add expense to tracker ")
-        amount =float(input("Enter expse amount: "))
-        category = input("Enter name of the category: ")
-        description = input("Enter description fo your expense: ")
-        add_expense(expenses, amount , category, description)
+        # Handle invalid inputs 
+        while True:
+            try:
+                amount =float(input("Enter expse amount: "))
+                if amount <= 0:
+                    raise ValueError("Amount cannot be less than zero")
+                    continue 
+                
+                break
+            except ValueError:
+                print("Invalid amount. Please enter a number ")
+
+        while True:
+            category = input("Enter name of the category: ")
+            if not category.strip():
+                print("Category cannot be empty.")
+                continue
+            category = category.strip()
+            break
+
+        while True:
+            description = input("Enter description fo your expense: ")
+            if not description.strip():
+                print("Description cannot be empty.")
+                continue
+
+            description = description.strip()
+            break
+        try:
+            message = add_expense(expenses, amount , category, description)
+            print(message)
+            
+        except ValueError as error:
+                 print("Error:", error )
+
+       
 
 
     elif choice ==2 :
@@ -58,18 +93,27 @@ while True:
     elif choice == 6:
         print("Calculating expenditure by category")
         category = input("Enter category:  ")
-
-
         result = calculate_category_total(expenses, category)
         print("Total cost by category ",category, result )
 
     elif choice == 7 : 
             print("Thank you for using Expense Tracker! ")
             break
-    
+    elif choice ==8 :
+        print("updating expense")
+        updated_id = int(input("Enter id of expense  to update: "))
+        new_amount =float( input("Enter the new amount: "))
+        new_category = input("enter a new category:  ")
+        new_description = input("Enter new description: ")
+
+        result = update_expense(expenses, updated_id, new_amount, new_category,new_description)
+        print(result)
+        
+
+
     else:
         print('invalid choice ')
-    
+            
 
 
 

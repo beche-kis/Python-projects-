@@ -26,17 +26,20 @@ def save_expenses(expenses):
 
 
 def add_expense(expenses, amount, category, description):
-    
-
+                           
     if amount <= 0:
-        raise ValueError("Amount cannot be less tahn zero")
+        raise ValueError("Amount cannot be less than zero")
+    if not category.strip():
+        raise ValueError("Category cannot be empty")
+    if not description.strip():
+        raise ValueError("Description cannot be empty")
         
    
     expense  = {
         "id" : max(expense['id'] for expense in expenses ) + 1 if expenses else 1,
         "amount" : amount,
-        "description" : description,
-        "category" : category
+        "description" : description.strip(),
+        "category" : category.strip()
     }
     expenses.append(expense)
     save_expenses(expenses)
@@ -123,3 +126,26 @@ def view_expense(expenses):
         )
 
 
+def update_expense(expenses, expense_id, new_amount, new_category, new_description):
+
+    for expense in expenses:
+        if expense_id ==expense['id']:
+            expense['amount'] = new_amount
+            expense['category'] = new_category
+            expense['description'] = new_description
+            save_expenses(expenses)
+            return "expense updated Successfully "
+        # return "Expense not updated "
+    return "Id not found "
+    
+
+message = update_expense(
+    load_expenses(),
+    3,
+    450,
+    "Food",
+    "Dinner"
+)
+
+print(message)
+view_expense(load_expenses())
