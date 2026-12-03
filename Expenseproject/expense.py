@@ -59,7 +59,7 @@ def calculate_category_total(expenses , category):
     total = 0
 
     for expense in expenses:
-        if expense['category'] == category:
+        if expense['category'].lower() == category.lower():
             total += expense['amount']
     return  total 
 
