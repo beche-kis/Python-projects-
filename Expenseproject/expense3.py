@@ -89,7 +89,9 @@ def delete_expense(expenses, expense_id):
     for expense in expenses:
         if expense_id == expense['id']:
             expenses.remove(expense)
+            save_expenses(expenses)
             return 'Expense deleted successfully '
+    
         
     return  "Expense not found ", expenses
 

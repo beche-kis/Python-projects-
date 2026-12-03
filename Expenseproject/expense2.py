@@ -28,12 +28,13 @@ while True:
 
 
     elif choice ==2 :
-        print("View expense selected ")
+        print("View expenses ")
         view_expense(expenses)
     elif choice == 3:
         print("deleting expenses")
         value = int(input ("Enter id number to delete: "))
-        delete_expense(expenses, value)
+        message = delete_expense(expenses, value)
+        print(message)
 
 
     elif choice == 4:
